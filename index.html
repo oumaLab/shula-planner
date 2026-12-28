@@ -54,7 +54,7 @@
 </head>
 <body class="bg-warmBeige text-earthText dark:bg-slateDarkBg dark:text-stone-100 min-h-screen">
   <!-- Activation Gate Modal -->
-  <div id="activationGate" class="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="activationGate" class="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-warmCard dark:bg-slateDarkCard border border-stone-200/90 dark:border-slateDarkBorder rounded-3xl p-6 sm:p-7 shadow-xl space-y-5">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-3">
@@ -80,21 +80,21 @@
         <button id="useDemoCodeBtn" type="button" class="px-3 py-1.5 rounded-xl bg-sage/15 hover:bg-sage/25 text-sage dark:text-emerald-300 text-xs font-extrabold transition" data-i18n="use_demo_btn">استخدام الكود</button>
       </div>
 
-      <form id="activationForm" class="space-y-3.5">
+      <div id="activationForm" class="space-y-3.5">
         <div>
           <label id="nameLabel" class="block text-xs font-bold mb-1.5">الاسم الأول</label>
-          <input id="userNameInput" type="text" required class="w-full px-4 py-2.5 rounded-2xl bg-softSand/70 dark:bg-slateDarkBg border border-stone-200/80 dark:border-slateDarkBorder text-sm focus:outline-none" placeholder="مثال: سلمى" />
+          <input id="userNameInput" type="text" class="w-full px-4 py-2.5 rounded-2xl bg-softSand/70 dark:bg-slateDarkBg border border-stone-200/80 dark:border-slateDarkBorder text-sm focus:outline-none" placeholder="مثال: أميمة / Oumaima" />
         </div>
 
         <div>
           <label id="codeLabel" class="block text-xs font-bold mb-1.5">كود التفعيل</label>
-          <input id="activationCodeInput" type="text" required class="w-full px-4 py-2.5 rounded-2xl bg-softSand/70 dark:bg-slateDarkBg border border-stone-200/80 dark:border-slateDarkBorder text-sm font-bold uppercase focus:outline-none" placeholder="SHULA-GLOW" />
+          <input id="activationCodeInput" type="text" class="w-full px-4 py-2.5 rounded-2xl bg-softSand/70 dark:bg-slateDarkBg border border-stone-200/80 dark:border-slateDarkBorder text-sm font-bold uppercase focus:outline-none" placeholder="SHULA-GLOW" />
         </div>
 
         <p id="activationError" class="hidden text-xs font-bold text-terracotta"></p>
 
-        <button id="activateSubmitBtn" type="submit" class="w-full py-3 rounded-2xl bg-sage hover:bg-sageDark text-white text-sm font-extrabold transition" data-i18n="activate_btn">دخول إلى شعلة</button>
-      </form>
+        <button id="activateSubmitBtn" type="button" class="w-full py-3 rounded-2xl bg-sage hover:bg-sageDark text-white text-sm font-extrabold transition" data-i18n="activate_btn">دخول إلى شعلة</button>
+      </div>
     </div>
   </div>
 
@@ -139,40 +139,4 @@
       <button type="button" data-tab="calendar" class="nav-pill whitespace-nowrap px-4 py-2.5 rounded-2xl text-sm font-bold bg-warmCard dark:bg-slateDarkCard border border-stone-200/70 dark:border-slateDarkBorder transition" data-i18n="nav_calendar">التقويم</button>
       <button type="button" data-tab="goals" class="nav-pill whitespace-nowrap px-4 py-2.5 rounded-2xl text-sm font-bold bg-warmCard dark:bg-slateDarkCard border border-stone-200/70 dark:border-slateDarkBorder transition" data-i18n="nav_goals">أهدافك</button>
       <button type="button" data-tab="budget" class="nav-pill whitespace-nowrap px-4 py-2.5 rounded-2xl text-sm font-bold bg-warmCard dark:bg-slateDarkCard border border-stone-200/70 dark:border-slateDarkBorder transition" data-i18n="nav_budget">مصروفك</button>
-      <button type="button" data-tab="journal" class="nav-pill whitespace-nowrap px-4 py-2.5 rounded-2xl text-sm font-bold bg-warmCard dark:bg-slateDarkCard border border-stone-200/70 dark:border-slateDarkBorder transition" data-i18n="nav_journal">يومياتك</button>
-    </nav>
-
-    <!-- TAB 1: DASHBOARD -->
-    <section id="tab-dashboard" class="tab-content space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Greeting + Ring + Energy -->
-        <div class="lg:col-span-2 bg-warmCard dark:bg-slateDarkCard border border-stone-200/80 dark:border-slateDarkBorder rounded-3xl p-6 shadow-sm flex flex-col justify-between gap-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <span id="todayDateLabel" class="text-xs font-semibold text-sage dark:text-emerald-300 block mb-1"></span>
-              <h2 id="greetingText" class="text-2xl font-extrabold">أهلاً بكِ، لنبدأ بخطوة هادئة</h2>
-              <p id="greetingSub" class="text-sm text-earthMuted dark:text-stone-400 mt-1">اختر مستوى طاقتك اليوم لترتيب مهامك برفق.</p>
-            </div>
-
-            <!-- Circular Progress Ring -->
-            <div class="flex items-center gap-3 self-start sm:self-center bg-softSand/70 dark:bg-slateDarkBg px-4 py-2.5 rounded-2xl">
-              <svg class="w-14 h-14 -rotate-90" viewBox="0 0 48 48">
-                <circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="4" class="text-stone-200 dark:text-stone-700" />
-                <circle id="taskRingCircle" cx="24" cy="24" r="19" fill="none" stroke="#6B8E6E" stroke-width="4" stroke-linecap="round"
-                  stroke-dasharray="119.38" stroke-dashoffset="119.38" class="progress-ring" />
-              </svg>
-              <div>
-                <div id="taskProgressPercent" class="text-lg font-extrabold">0%</div>
-                <div id="taskProgressLabel" class="text-xs text-earthMuted dark:text-stone-400">إنجاز المهام</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Energy Check-in -->
-          <div class="bg-softSand/60 dark:bg-slateDarkBg rounded-2xl p-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="text-sm font-bold" data-i18n="energy_title">نبضة الطاقة اليوم</span>
-              <span id="energyHint" class="text-xs text-earthMuted dark:text-stone-400"></span>
-            </div>
-            <div class="grid grid-cols-3 gap-2">
-              <button type="button" data-energy="low" class="energy-btn py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border border-stone-200 dark:border-slateDarkBorder bg
+      <button type="button" data-tab="journal" class="nav-pill whitespace-nowrap px-4 py-2.5 rounded-2xl text
